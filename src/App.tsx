@@ -90,6 +90,32 @@ function Home() {
   </main>;
 }
 
+function AboutPage() {
+  return <main className="about-page">
+    <div className="about-atmosphere" aria-hidden="true"/>
+    <div className="about-kicker">ARSHU DESIGNER <span>/</span> THE DESIGNER</div>
+    <section className="about-hero">
+      <div className="about-panther-art" aria-hidden="true"><span className="about-panther-glow"/><span className="about-panther-shape"/></div>
+      <div className="about-copy-panel">
+        <span className="eyebrow">A CREATIVE POINT OF VIEW</span>
+        <h1>Crafting stories<br/>through <i>fashion.</i></h1>
+        <span className="about-rule"/>
+        <p className="about-lead">I am Arshu — a fashion designer drawn to the meeting point of imagination, nature and thoughtful design.</p>
+        <p className="about-body">My creative process is a journey of observation and exploration: collecting inspiration, studying colour and texture, shaping ideas through illustration, and bringing each concept closer to its final form.</p>
+        <p className="about-body">This portfolio is a living archive of that journey — a place for experiments, stories and considered expressions of personal style.</p>
+        <div className="about-signature">Arshu<span>.</span></div>
+      </div>
+      <div className="about-fashion-art" aria-hidden="true"><div className="dress-form"><i/><b/><em/></div><span className="fashion-caption">FORM · FABRIC · FEELING</span></div>
+    </section>
+    <section className="about-values">
+      <article><span>01</span><h2>DESIGN PHILOSOPHY</h2><p>Finding beauty in contrast, detail and the quiet power of a strong silhouette.</p></article>
+      <article><span>02</span><h2>CREATIVE PROCESS</h2><p>Research, mood, colour, illustration and refinement — each stage informs the next.</p></article>
+      <article><span>03</span><h2>DESIGN LANGUAGE</h2><p>Expressive yet considered, with a curiosity for material, form and storytelling.</p></article>
+    </section>
+    <div className="about-footer"><span>ARSHU DESIGNER</span><span>PERSONAL PORTFOLIO · 2026</span></div>
+  </main>;
+}
+
 function ContentPage({ title, path }: { title: string; path: string }) {
   return <main className="content-page">
     <div className="page-kicker">ARSHU DESIGNER <span>/</span> {title.toUpperCase()}</div>
@@ -105,7 +131,7 @@ export default function App() {
   const location = useLocation();
   return <div className={`app-shell ${location.pathname === "/" ? "is-home" : ""}`}><Header/><Routes>
     <Route path="/" element={<Home/>}/>
-    {pages.filter(p => p.path !== "/").map(page => <Route key={page.path} path={page.path} element={<ContentPage title={page.label} path={page.path}/>}/>)}
+    {pages.filter(p => p.path !== "/").map(page => <Route key={page.path} path={page.path} element={page.path === "/about" ? <AboutPage/> : <ContentPage title={page.label} path={page.path}/>}/>)}
     <Route path="*" element={<NotFound/>}/>
   </Routes></div>;
 }
