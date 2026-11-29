@@ -49,6 +49,8 @@ const featured = [
 ];
 
 function Home() {
+  const [projectOffset, setProjectOffset] = useState(0);
+  const visibleProjects = [...featured.slice(projectOffset), ...featured.slice(0, projectOffset)];
   return <main className="home-page">
     <div className="botanical-wash" aria-hidden="true"/>
     <div className="home-copy">
@@ -78,8 +80,8 @@ function Home() {
     <div className="page-progress"><span>01</span><i/><b/><b/><b/><i/><span>11</span></div>
 
     <section id="featured" className="featured-strip" aria-label="Featured portfolio sections">
-      <div className="featured-label"><span>FEATURED<br/>PROJECTS</span><i/><div className="carousel-arrows"><button aria-label="Previous projects">‹</button><button aria-label="Next projects">›</button></div></div>
-      <div className="featured-cards">{featured.map((item, i) => <Link to={i === 1 ? "/illustration" : i === 2 ? "/mood-board" : i === 3 ? "/final-output" : "/projects"} className={`feature-card ${item.tone}`} key={item.name}><span>{item.name}</span><ArrowUpRight className="feature-arrow" size={15}/></Link>)}</div>
+      <div className="featured-label"><span>FEATURED<br/>PROJECTS</span><i/><div className="carousel-arrows"><button aria-label="Previous projects" onClick={() => setProjectOffset((value) => (value + featured.length - 1) % featured.length)}>‹</button><button aria-label="Next projects" onClick={() => setProjectOffset((value) => (value + 1) % featured.length)}>›</button></div></div>
+      <div className="featured-cards">{visibleProjects.map((item, i) => <Link to={i === 1 ? "/illustration" : i === 2 ? "/mood-board" : i === 3 ? "/final-output" : "/projects"} className={`feature-card ${item.tone}`} key={item.name}><span>{item.name}</span><ArrowUpRight className="feature-arrow" size={15}/></Link>)}</div>
     </section>
 
     <div className="social-follow"><span>FOLLOW ME</span><i/><div><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="#" aria-label="Behance">Bē</a></div></div>
