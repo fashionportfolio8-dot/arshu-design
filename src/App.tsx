@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { ArrowDown, ArrowRight, ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
 
 const pages = [
   { label: "Home", path: "/" }, { label: "About", path: "/about" },
@@ -77,7 +77,7 @@ function Home() {
 
     <div className="page-progress"><span>01</span><i/><b/><b/><b/><i/><span>11</span></div>
 
-    <section className="featured-strip" aria-label="Featured portfolio sections">
+    <section id="featured" className="featured-strip" aria-label="Featured portfolio sections">
       <div className="featured-label"><span>FEATURED<br/>PROJECTS</span><i/><div className="carousel-arrows"><button aria-label="Previous projects">‹</button><button aria-label="Next projects">›</button></div></div>
       <div className="featured-cards">{featured.map((item, i) => <Link to={i === 1 ? "/illustration" : i === 2 ? "/mood-board" : i === 3 ? "/final-output" : "/projects"} className={`feature-card ${item.tone}`} key={item.name}><span>{item.name}</span><ArrowUpRight className="feature-arrow" size={15}/></Link>)}</div>
     </section>
