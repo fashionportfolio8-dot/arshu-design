@@ -1,18 +1,13 @@
 import { useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
 
 const pages = [
-  { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
-  { label: "Inspiration", path: "/inspiration" },
-  { label: "Mood Board", path: "/mood-board" },
-  { label: "Colour Board", path: "/colour-board" },
-  { label: "Illustration", path: "/illustration" },
-  { label: "Final Output", path: "/final-output" },
-  { label: "Projects", path: "/projects" },
-  { label: "Story", path: "/story" },
-  { label: "Reach", path: "/contact" },
+  { label: "Home", path: "/" }, { label: "About", path: "/about" },
+  { label: "Inspiration", path: "/inspiration" }, { label: "Mood Board", path: "/mood-board" },
+  { label: "Colour Board", path: "/colour-board" }, { label: "Illustration", path: "/illustration" },
+  { label: "Final Output", path: "/final-output" }, { label: "Projects", path: "/projects" },
+  { label: "Story", path: "/story" }, { label: "Reach", path: "/contact" },
   { label: "Achievements & Exhibitions", path: "/achievements" },
 ];
 
@@ -31,91 +26,84 @@ const descriptions: Record<string, string> = {
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
-  const isHome = location.pathname === "/";
-  return (
-    <>
-      <header className="site-header">
-        <button className="menu-trigger" onClick={() => setOpen(true)} aria-label="Open menu">
-          <Menu size={17} strokeWidth={1.4} /><span>MENU</span>
-        </button>
-        <Link to="/" className="wordmark">ARSHU <span>DESIGNER</span></Link>
-        <NavLink to="/about" className="about-link">ABOUT</NavLink>
-      </header>
-      {open && (
-        <div className="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation">
-          <div className="menu-top">
-            <span className="eyebrow">EXPLORE THE PORTFOLIO</span>
-            <button className="close-menu" onClick={() => setOpen(false)} aria-label="Close menu"><X /></button>
-          </div>
-          <nav className="menu-list">
-            {pages.filter(p => p.path !== "/").map((page, i) => (
-              <NavLink key={page.path} to={page.path} onClick={() => setOpen(false)}>
-                <span className="menu-index">0{i + 1}</span><span>{page.label}</span><ArrowUpRight size={19} />
-              </NavLink>
-            ))}
-          </nav>
-          <span className="menu-foot">ARSHU DESIGNER · FASHION PORTFOLIO</span>
-        </div>
-      )}
-    </>
-  );
+  return <>
+    <header className="site-header">
+      <button className="menu-trigger" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={22} strokeWidth={1.25}/><span>MENU</span></button>
+      <Link to="/" className="brand-lockup"><span className="wordmark">ARSHU DESIGNER</span><span className="brand-tagline">FASHION · ART · CREATIVITY</span></Link>
+      <NavLink to="/about" className="about-link">ABOUT <span className="profile-mark">◎</span></NavLink>
+    </header>
+    {open && <div className="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div className="menu-top"><span className="eyebrow">EXPLORE THE PORTFOLIO</span><button className="close-menu" onClick={() => setOpen(false)} aria-label="Close menu"><X/></button></div>
+      <nav className="menu-list">{pages.filter(p => p.path !== "/").map((page, i) =>
+        <NavLink key={page.path} to={page.path} onClick={() => setOpen(false)}><span className="menu-index">{String(i + 1).padStart(2,"0")}</span><span>{page.label}</span><ArrowUpRight size={18}/></NavLink>
+      )}</nav>
+      <span className="menu-foot">ARSHU DESIGNER · FASHION PORTFOLIO</span>
+    </div>}
+  </>;
 }
 
+const featured = [
+  { name: "COLLECTION", tone: "look" }, { name: "ILLUSTRATION", tone: "sketch" },
+  { name: "MOOD BOARD", tone: "mood" }, { name: "FINAL OUTPUT", tone: "final" },
+  { name: "PROJECTS", tone: "project" },
+];
+
 function Home() {
-  return (
-    <main className="home-hero">
-      <div className="hero-grain" />
-      <div className="hero-copy">
-        <span className="eyebrow">A STUDY IN FORM · TEXTURE · MOVEMENT</span>
-        <h1>INTO THE<br /><em>QUIET WILD.</em></h1>
-        <p>A fashion design portfolio shaped by instinct, imagination and the beauty of detail.</p>
-        <Link to="/projects" className="text-link">EXPLORE THE PORTFOLIO <ArrowUpRight size={15} /></Link>
+  return <main className="home-page">
+    <div className="botanical-wash" aria-hidden="true"/>
+    <div className="home-copy">
+      <div className="overline"><span>INTO THE WILD</span><i/></div>
+      <h1>ARSHU<br/>DESIGNER</h1>
+      <p className="hero-subtitle">Fashion Beyond Boundaries</p>
+      <Link to="/projects" className="outline-cta">EXPLORE MY WORK <ArrowRight size={17}/></Link>
+    </div>
+
+    <div className="panther-stage" aria-label="Black panther artwork area">
+      <div className="stage-haze haze-a"/><div className="stage-haze haze-b"/>
+      <div className="panther-placeholder">
+        <span className="panther-back"/><span className="panther-head"/><span className="panther-ear ear-a"/><span className="panther-ear ear-b"/>
+        <span className="panther-leg leg-a"/><span className="panther-leg leg-b"/><span className="panther-tail"/>
+        <span className="panther-eye eye-a"/><span className="panther-eye eye-b"/>
       </div>
-      <div className="panther-placeholder" aria-label="Panther artwork placeholder">
-        <div className="mist mist-one" /><div className="mist mist-two" />
-        <div className="panther-silhouette"><span /></div>
-        <span className="art-note">THE PANTHER STUDY<br />01 — FORM IN MOTION</span>
-      </div>
-      <div className="hero-bottom"><span>INDEPENDENT FASHION DESIGN</span><span>SCROLL TO DISCOVER <ArrowDown size={13} /></span><span>EST. 2026</span></div>
-    </main>
-  );
+      <span className="panther-caption">A STUDY IN FORM<br/>01 — MOVEMENT</span>
+    </div>
+
+    <aside className="intro-glass">
+      <h2>Designing a world<br/>where fashion meets nature.</h2>
+      <span className="short-rule"/>
+      <p>A journey through creativity,<br/>inspired by the wild, crafted<br/>with elegance.</p>
+      <button className="showreel-link" type="button" aria-label="Showreel coming soon"><span className="play-dot">▶</span> WATCH SHOWREEL</button>
+    </aside>
+
+    <div className="page-progress"><span>01</span><i/><b/><b/><b/><i/><span>11</span></div>
+
+    <section className="featured-strip" aria-label="Featured portfolio sections">
+      <div className="featured-label"><span>FEATURED<br/>PROJECTS</span><i/><div className="carousel-arrows"><button aria-label="Previous projects">‹</button><button aria-label="Next projects">›</button></div></div>
+      <div className="featured-cards">{featured.map((item, i) => <Link to={i === 1 ? "/illustration" : i === 2 ? "/mood-board" : i === 3 ? "/final-output" : "/projects"} className={`feature-card ${item.tone}`} key={item.name}><span>{item.name}</span><ArrowUpRight className="feature-arrow" size={15}/></Link>)}</div>
+    </section>
+
+    <div className="social-follow"><span>FOLLOW ME</span><i/><div><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="#" aria-label="Behance">Bē</a></div></div>
+    <a href="#featured" className="scroll-cue"><span className="mouse-shape"/><span>SCROLL DOWN</span><ArrowDown size={13}/></a>
+    <div className="home-footnote">FASHION · ART · CREATIVITY</div>
+  </main>;
 }
 
 function ContentPage({ title, path }: { title: string; path: string }) {
-  return (
-    <main className="content-page">
-      <div className="page-kicker">ARSHU DESIGNER <span> / </span> {title.toUpperCase()}</div>
-      <div className="page-heading">
-        <span className="eyebrow">THE CREATIVE PORTFOLIO</span>
-        <h1>{title}<i>.</i></h1>
-        <p>{descriptions[path]}</p>
-      </div>
-      <section className="empty-gallery">
-        <div className="empty-mark">A<span>.</span></div>
-        <p>THIS SPACE IS READY FOR YOUR WORK</p>
-        <span>Images, films and project details will appear here once added through the private studio dashboard.</span>
-      </section>
-      <div className="page-foot"><span>ARSHU DESIGNER</span><span>CREATIVE ARCHIVE · 2026</span></div>
-    </main>
-  );
+  return <main className="content-page">
+    <div className="page-kicker">ARSHU DESIGNER <span>/</span> {title.toUpperCase()}</div>
+    <div className="page-heading"><span className="eyebrow">THE CREATIVE PORTFOLIO</span><h1>{title}<i>.</i></h1><p>{descriptions[path]}</p></div>
+    <section className="empty-gallery"><div className="empty-mark">A<span>.</span></div><p>THIS SPACE IS READY FOR YOUR WORK</p><span>Images, films and project details will appear here once added through the private studio dashboard.</span></section>
+    <div className="page-foot"><span>ARSHU DESIGNER</span><span>CREATIVE ARCHIVE · 2026</span></div>
+  </main>;
 }
 
-function NotFound() {
-  return <main className="content-page"><div className="page-heading"><span className="eyebrow">404 — PAGE NOT FOUND</span><h1>Lost in the wild<i>.</i></h1><Link className="text-link" to="/">RETURN HOME <ArrowUpRight size={15} /></Link></div></main>;
-}
+function NotFound() { return <main className="content-page"><div className="page-heading"><span className="eyebrow">404 — PAGE NOT FOUND</span><h1>Lost in the wild<i>.</i></h1><Link className="text-link" to="/">RETURN HOME <ArrowUpRight size={15}/></Link></div></main>; }
 
 export default function App() {
-  return (
-    <div className="app-shell">
-      <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        {pages.filter(p => p.path !== "/").map(page => (
-          <Route key={page.path} path={page.path} element={<ContentPage title={page.label} path={page.path} />} />
-        ))}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </div>
-  );
+  const location = useLocation();
+  return <div className={`app-shell ${location.pathname === "/" ? "is-home" : ""}`}><Header/><Routes>
+    <Route path="/" element={<Home/>}/>
+    {pages.filter(p => p.path !== "/").map(page => <Route key={page.path} path={page.path} element={<ContentPage title={page.label} path={page.path}/>}/>)}
+    <Route path="*" element={<NotFound/>}/>
+  </Routes></div>;
 }
