@@ -38,3 +38,29 @@
 @keyframes panther-tail-sway{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(3deg)}}
 @keyframes panther-body-shift{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.panther-leg.leg-a,.panther-leg.leg-b,.panther-tail,.panther-back{animation:none!important}}
+
+
+/* About page — editorial biography composition */
+.about-page{position:relative;isolation:isolate;min-height:100svh;padding:112px 7.5vw 30px;overflow:hidden;background:linear-gradient(115deg,#e8e2da 0%,#f4f0ea 48%,#e5ded5 100%)}
+.about-atmosphere{position:absolute;inset:0;z-index:-1;opacity:.65;background:radial-gradient(ellipse at 18% 44%,rgba(255,255,255,.78),transparent 34%),radial-gradient(ellipse at 88% 30%,rgba(255,255,255,.8),transparent 30%),repeating-linear-gradient(118deg,transparent 0 70px,rgba(255,255,255,.18) 71px 73px,transparent 74px 120px)}
+.about-kicker{font-size:8px;letter-spacing:.2em;color:#81776d}.about-kicker span{padding:0 8px;color:#aa9885}
+.about-hero{min-height:555px;height:calc(100svh - 205px);max-height:700px;position:relative;display:grid;grid-template-columns:1fr 1.05fr 1fr;align-items:center;margin-top:12px}
+.about-panther-art{position:absolute;left:0;top:7%;width:35%;height:82%;display:grid;place-items:center;z-index:0;overflow:hidden}
+.about-panther-glow{position:absolute;width:78%;height:56%;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(38px)}
+.about-panther-shape{position:relative;width:65%;height:53%;border-radius:55% 45% 36% 40%;background:linear-gradient(125deg,#080908,#34332e 35%,#080908 70%,#25241f);transform:rotate(-13deg);filter:drop-shadow(0 26px 18px rgba(35,30,25,.22))}
+.about-panther-shape:before{content:"";position:absolute;width:39%;height:43%;right:-9%;top:-14%;border-radius:48%;background:radial-gradient(ellipse at 50% 65%,#33322d,#080908 68%)}
+.about-panther-shape:after{content:"";position:absolute;width:38%;height:13%;left:-24%;top:49%;border:9px solid #111;border-right:0;border-bottom:0;border-radius:90% 0 0;transform:rotate(-18deg)}
+.about-copy-panel{position:relative;z-index:2;grid-column:2;grid-row:1;padding:34px 36px;background:rgba(255,255,255,.46);border:1px solid rgba(255,255,255,.82);border-radius:18px;backdrop-filter:blur(16px);box-shadow:0 18px 55px rgba(70,58,46,.07);max-width:480px;justify-self:center}
+.about-copy-panel h1{font:400 clamp(38px,4vw,58px)/.98 'Cormorant Garamond',serif;letter-spacing:-.025em;margin:17px 0 0}.about-copy-panel h1 i{font-style:italic;color:#9f8d7b}.about-rule{display:block;width:54px;height:1px;background:#aa9885;margin:22px 0}
+.about-lead{font:500 17px/1.45 'Cormorant Garamond',serif;color:#403a34;margin:0 0 14px}.about-body{font-size:10px;line-height:1.9;color:#777067;margin:0 0 10px}.about-signature{font:italic 34px 'Cormorant Garamond',serif;color:#65574b;margin-top:14px}.about-signature span{color:#aa9885}
+.about-fashion-art{grid-column:3;grid-row:1;justify-self:center;align-self:center;width:90%;height:78%;position:relative;display:grid;place-items:center}
+.dress-form{position:relative;width:48%;height:77%;border-radius:45% 45% 10% 10%;background:linear-gradient(90deg,rgba(155,146,134,.18),rgba(255,255,255,.82) 35%,rgba(180,169,155,.3));filter:drop-shadow(0 20px 22px rgba(80,67,53,.12));clip-path:polygon(34% 0,66% 0,72% 16%,86% 24%,100% 100%,0 100%,14% 24%,28% 16%)}
+.dress-form:before{content:"";position:absolute;top:-7%;left:42%;width:16%;height:17%;background:#a99b8a;border-radius:40%}
+.dress-form i{position:absolute;left:49%;top:0;height:100%;width:1px;background:rgba(130,115,98,.22)}.dress-form b{position:absolute;left:16%;right:16%;top:32%;height:1px;background:rgba(130,115,98,.25)}.dress-form em{position:absolute;left:12%;right:12%;bottom:13%;height:1px;background:rgba(130,115,98,.2)}
+.fashion-caption{position:absolute;bottom:2%;font-size:7px;letter-spacing:.2em;color:#8e8378}
+.about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:2;margin-top:10px}
+.about-values article{padding:17px 20px;border:1px solid rgba(255,255,255,.72);background:rgba(255,255,255,.28);border-radius:12px;min-height:112px}
+.about-values article>span{font-size:8px;letter-spacing:.15em;color:#aa9885}.about-values h2{font-size:8px;font-weight:500;letter-spacing:.16em;margin:10px 0 7px}.about-values p{font-size:9px;line-height:1.7;color:#7e766d;margin:0}
+.about-footer{display:flex;justify-content:space-between;margin-top:20px;font-size:7px;letter-spacing:.18em;color:#898076}
+@media(max-width:800px){.about-page{padding:105px 6vw 25px}.about-hero{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:40px 0 25px}.about-panther-art{left:-10%;top:0;width:48%;height:390px;opacity:.62}.about-copy-panel{width:min(570px,90%);align-self:center;margin:0 auto; padding:28px;}.about-fashion-art{position:absolute;right:-8%;top:0;width:38%;height:360px;opacity:.48;z-index:0}.about-values{grid-template-columns:1fr;gap:9px}.about-values article{min-height:0}.about-values p{font-size:10px}}
+@media(max-width:520px){.about-page{padding:92px 6vw 24px}.about-hero{padding-top:30px}.about-copy-panel{width:100%;padding:25px 22px}.about-copy-panel h1{font-size:43px}.about-panther-art{width:70%;left:-27%;opacity:.32}.about-fashion-art{right:-17%;width:50%;opacity:.3}.about-values{margin-top:0}.about-footer{font-size:6px}}
