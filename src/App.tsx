@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
 
 const pages = [
   { label: "Home", path: "/" }, { label: "About", path: "/about" },
