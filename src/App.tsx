@@ -54,10 +54,10 @@ function Home() {
   return <main className="home-page">
     <div className="botanical-wash" aria-hidden="true"/>
     <div className="home-copy">
-      <div className="overline"><span>INTO THE WILD</span><i/></div>
-      <h1>ARSHU<br/>DESIGNER</h1>
-      <p className="hero-subtitle">Fashion Beyond Boundaries</p>
-      <Link to="/projects" className="outline-cta">EXPLORE MY WORK <ArrowRight size={17}/></Link>
+      <div className="overline"><span>OUR PORTFOLIO</span><i/></div>
+      <h1>SELECTED<br/>PROJECTS.</h1>
+      <p className="hero-subtitle">Ideas into Iconic Creations</p>
+      <Link to="/projects" className="outline-cta">EXPLORE PROJECTS <ArrowRight size={17}/></Link>
     </div>
 
     <div className="panther-stage" aria-label="Black panther artwork area">
@@ -67,26 +67,26 @@ function Home() {
         <span className="panther-leg leg-a"/><span className="panther-leg leg-b"/><span className="panther-tail"/>
         <span className="panther-eye eye-a"/><span className="panther-eye eye-b"/>
       </div>
-      <span className="panther-caption">A STUDY IN FORM<br/>01 — MOVEMENT</span>
+      <span className="panther-caption">FASHION · ART<br/>CREATIVE EXPRESSION</span>
     </div>
 
     <aside className="intro-glass">
-      <h2>Designing a world<br/>where fashion meets nature.</h2>
+      <h2>A showcase of our creative journey through fashion, art and innovation.</h2>
       <span className="short-rule"/>
-      <p>A journey through creativity,<br/>inspired by the wild, crafted<br/>with elegance.</p>
+      <p>Fashion collections<br/>Conceptual designs<br/>Couture projects<br/>Creative experiments</p>
       <button className="showreel-link" type="button" aria-label="Showreel coming soon"><span className="play-dot">▶</span> WATCH SHOWREEL</button>
     </aside>
 
     <div className="page-progress"><span>01</span><i/><b/><b/><b/><i/><span>11</span></div>
 
     <section id="featured" className="featured-strip" aria-label="Featured portfolio sections">
-      <div className="featured-label"><span>FEATURED<br/>PROJECTS</span><i/><div className="carousel-arrows"><button aria-label="Previous projects" onClick={() => setProjectOffset((value) => (value + featured.length - 1) % featured.length)}>‹</button><button aria-label="Next projects" onClick={() => setProjectOffset((value) => (value + 1) % featured.length)}>›</button></div></div>
+      <div className="featured-label"><span>EXPLORE<br/>COLLECTIONS</span><i/><div className="carousel-arrows"><button aria-label="Previous projects" onClick={() => setProjectOffset((value) => (value + featured.length - 1) % featured.length)}>‹</button><button aria-label="Next projects" onClick={() => setProjectOffset((value) => (value + 1) % featured.length)}>›</button></div></div>
       <div className="featured-cards">{visibleProjects.map((item) => <Link to={item.name === "ILLUSTRATION" ? "/illustration" : item.name === "MOOD BOARD" ? "/mood-board" : item.name === "FINAL OUTPUT" ? "/final-output" : "/projects"} className={`feature-card ${item.tone}`} key={item.name}><span>{item.name}</span><ArrowUpRight className="feature-arrow" size={15}/></Link>)}</div>
     </section>
 
     <div className="social-follow"><span>FOLLOW ME</span><i/><div><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="#" aria-label="Behance">Bē</a></div></div>
     <a href="#featured" className="scroll-cue"><span className="mouse-shape"/><span>SCROLL DOWN</span><ArrowDown size={13}/></a>
-    <div className="home-footnote">FASHION · ART · CREATIVITY</div>
+    <div className="home-footnote">DESIGNING TIMELESS FASHION EXPERIENCES</div>
   </main>;
 }
 
